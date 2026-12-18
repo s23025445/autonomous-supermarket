@@ -1,0 +1,29 @@
+{
+  "name": "autonomous-supermarket",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "node --watch backend/index.js",
+    "dev:frontend": "npm --workspace frontend run dev -- --host 127.0.0.1",
+    "build": "npm --workspace frontend run build",
+    "start": "node backend/index.js",
+    "seed": "node backend/seed.js",
+    "verify": "node backend/verify.js",
+    "lint": "npm --workspace frontend run lint",
+    "format": "prettier --write backend frontend/src",
+    "format:check": "prettier --check backend frontend/src"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "prettier": "^3.10.3"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
